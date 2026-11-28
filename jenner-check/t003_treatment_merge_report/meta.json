@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_treatment_merge_report",
+  "source_file": "Descriptive Statistics.sas",
+  "source_blob_sha": "4234f131f8aaaa1bccc44418fc33944375de1dfb",
+  "source_commit": "468f90eed22f2436689cb6cddd8f57a96044a25c",
+  "notes": "Conditional treatment duration, concatenate, merge by patient_id, PROC REPORT, TABULATE and VBAR from the descriptive statistics script; sample tables in autoexec."
+}

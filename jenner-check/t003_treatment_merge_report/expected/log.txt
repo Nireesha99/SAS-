@@ -1,0 +1,143 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample data standing in for the author's SAS OnDemand library */
+5          libname project ".";
+NOTE: Library PROJECT assigned path=..
+6
+7          data project.patient_demographics;
+8              infile datalines dsd;
+9              length gender $1 race $20 ethnicity $20 age_group $5;
+10             input patient_id age gender $ race $ ethnicity $ age_group $;
+11             datalines;
+20         ;
+21         run;
+NOTE: DATA PROJECT.PATIENT_DEMOGRAPHICS
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set PROJECT.PATIENT_DEMOGRAPHICS has 8 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+22
+23         data project.treatment_details;
+24             infile datalines dsd;
+25             length treatment_type $20 response $30;
+26             input patient_id treatment_type $ start_date :mmddyy10. end_date :mmddyy10. response $ duration;
+27             format start_date end_date mmddyy10.;
+28             datalines;
+35         ;
+36         run;
+NOTE: DATA PROJECT.TREATMENT_DETAILS
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set PROJECT.TREATMENT_DETAILS has 6 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+37
+38         data project.tumor_characteristics;
+39             infile datalines dsd;
+40             length tumor_type $20 stage $4;
+41             input patient_id tumor_type $ stage $ grade;
+42             datalines;
+51         ;
+52         run;
+NOTE: DATA PROJECT.TUMOR_CHARACTERISTICS
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set PROJECT.TUMOR_CHARACTERISTICS has 8 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+53
+54         /* Process data conditionally based on treatment type */
+55         data project.treatment_details;
+56         set project.treatment_details;
+57         if treatment_type = "Chemotherapy" then duration = end_date - start_date + 1;
+58         else if treatment_type = "Immunotherapy" then duration = 2 * (end_date - start_date) + 1;
+59         else if treatment_type = "Targeted Therapy" then duration = 3 * (end_date - start_date) + 1;
+60         run;
+NOTE: DATA PROJECT.TREATMENT_DETAILS
+
+
+NOTE: There were 6 observations read from the data set PROJECT.TREATMENT_DETAILS.
+NOTE: The data set PROJECT.TREATMENT_DETAILS has 6 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+61
+62         /* Concatenate patient_demographics and treatment_details datasets vertically */
+63         data combined_data;
+64         set project.patient_demographics project.treatment_details;
+65         run;
+NOTE: DATA WORK.COMBINED_DATA
+
+
+NOTE: There were 8 observations read from the data set PROJECT.PATIENT_DEMOGRAPHICS.
+NOTE: There were 6 observations read from the data set PROJECT.TREATMENT_DETAILS.
+NOTE: The data set WORK.COMBINED_DATA has 14 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+66
+67         /* Merge patient_demographics and tumor_characteristics datasets by patient_id */
+68         data merged_data;
+69         merge project.patient_demographics project.tumor_characteristics;
+70         by patient_id;
+71         run;
+NOTE: DATA WORK.MERGED_DATA
+
+
+NOTE: There were 8 observations read from the data set PROJECT.PATIENT_DEMOGRAPHICS.
+NOTE: There were 8 observations read from the data set PROJECT.TUMOR_CHARACTERISTICS.
+NOTE: The data set WORK.MERGED_DATA has 8 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+72
+73
+74         /* Generate a summary report of patient demographics using PROC REPORT */
+75         proc report data=project.patient_demographics;
+76             column gender race ethnicity age;
+77             define gender;
+78             define race;
+79             define ethnicity;
+80             define age;
+81         run;
+NOTE: PROC REPORT data=PROJECT.PATIENT_DEMOGRAPHICS
+
+
+NOTE: There were 8 observations read from the data set PROJECT.PATIENT_DEMOGRAPHICS.
+NOTE: PROC REPORT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+82
+83         /* Generate a summary report of treatment outcomes using PROC TABULATE */
+84         proc tabulate data=project.treatment_details;
+85         class treatment_type response;
+86         tables treatment_type, response;
+87         run;
+NOTE: PROC TABULATE
+88
+89         /* Generate a bar chart of patient age distribution */
+90         proc sgplot data=project.patient_demographics;
+91         vbar age;
+92         run;
+NOTE: PROC SGPLOT data=PROJECT.PATIENT_DEMOGRAPHICS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
