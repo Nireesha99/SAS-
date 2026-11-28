@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_descriptive_stats",
+  "source_file": "Descriptive Statistics.sas",
+  "source_blob_sha": "4234f131f8aaaa1bccc44418fc33944375de1dfb",
+  "source_commit": "468f90eed22f2436689cb6cddd8f57a96044a25c",
+  "notes": "PROC MEANS/TABULATE/SGPLOT/PRINT/FREQ section of the descriptive statistics script; sample patient, treatment and tumor tables supplied in autoexec; libname path rewritten to a relative one."
+}

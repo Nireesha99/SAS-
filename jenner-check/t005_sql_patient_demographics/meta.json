@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_sql_patient_demographics",
+  "source_file": "SQL.sas",
+  "source_blob_sha": "8d962483392c6740f9f82abf313bd090085e53ff",
+  "source_commit": "468f90eed22f2436689cb6cddd8f57a96044a25c",
+  "notes": "PROC SQL create/insert/summary/join section; libname path rewritten, otherwise unchanged."
+}

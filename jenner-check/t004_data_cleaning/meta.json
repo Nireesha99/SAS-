@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_data_cleaning",
+  "source_file": "data cleaning and quality assurance.sas",
+  "source_blob_sha": "82384daea36a19609c3d6f3c66eca3279e8f3c85",
+  "source_commit": "468f90eed22f2436689cb6cddd8f57a96044a25c",
+  "notes": "Missing-value handling, PROC FREQ checks and PROPCASE standardisation; stray numbered headings removed, sample tables in autoexec, libname path rewritten."
+}

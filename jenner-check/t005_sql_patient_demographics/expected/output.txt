@@ -1,0 +1,38 @@
+                                                   The Jenner System             13:23 Saturday, November 28, 2026     1
+
+patient_id       age  gender  race                  ethnicity
+------------------------------------------------------------------------
+         1        45  M       White                 Hispanic
+         2        32  F       Asian                 Non-Hispanic
+         3        67  M       Black                 Hispanic
+         4        24  F       White                 Non-Hispanic
+         5        58  M       Asian                 Hispanic
+                                                   The Jenner System             13:23 Saturday, November 28, 2026     2
+
+gender  average_age   min_age   max_age
+---------------------------------------
+F                28        24        32
+M          56.66667        45        67
+                                                   The Jenner System             13:23 Saturday, November 28, 2026     3
+
+patient_id       age  gender  treatment_type       response
+---------------------------------------------------------------------------------
+         1        45  M       Chemotherapy         Partial Response
+         2        32  F       Immunotherapy        Complete Response
+         3        67  M       TargetedTherapy      Stable Disease
+         4        24  F       Chemotherapy         Progressive Disease
+         5        58  M       Immunotherapy        Partial Response
+                                                   The Jenner System             13:23 Saturday, November 28, 2026     4
+
+patient_id       age  gender  race                  ethnicity
+------------------------------------------------------------------------
+         3        67  M       Black                 Hispanic
+         5        58  M       Asian                 Hispanic
+                                                   The Jenner System             13:23 Saturday, November 28, 2026     5
+
+patient_id  treatment_type       response                        start_date    end_date
+---------------------------------------------------------------------------------------
+00001       Chemotherapy         Partial Response                01/01/2023  03/31/2023
+00004       Chemotherapy         Progressive Disease             04/10/2023  07/10/2023
+00006       Chemotherapy         Complete Response               06/01/2023  09/30/2023
+00008       Chemotherapy         Progressive Disease             08/10/2023  11/10/2023

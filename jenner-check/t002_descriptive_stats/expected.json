@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-11-28T13:23:46.927068Z",
+  "_captured_run_id": "r_b51210e5a71048168d245202e0d271a1",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set PROJECT.PATIENT_DEMOGRAPHICS has 8 observations and 6 variables.",
+    "NOTE: The data set PROJECT.TREATMENT_DETAILS has 6 observations and 6 variables.",
+    "NOTE: The data set PROJECT.TUMOR_CHARACTERISTICS has 8 observations and 4 variables.",
+    "NOTE: PROC MEANS"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

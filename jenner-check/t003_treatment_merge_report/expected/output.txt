@@ -1,0 +1,35 @@
+                                                   The Jenner System             13:23 Saturday, November 28, 2026     1
+
+                                g
+                                e
+                                n
+                                d
+                                e
+                                r  race                  ethnicity                   age
+                                F  White                 Non-Hispanic                 24
+                                F  Asian                 Non-Hispanic                 32
+                                F  Black                 Hispanic                     39
+                                M  White                 Hispanic                     45
+                                M  White                 Non-Hispanic                 52
+                                M  Asian                 Hispanic                     58
+                                M  Black                 Hispanic                     67
+                                F  White                 Non-Hispanic                 71
+                                                   The Jenner System             13:23 Saturday, November 28, 2026     2
+
+                      ----------------------------------------------------------------------------
+                      |                            |                  response                   |
+                      |                            |---------------------------------------------|
+                      |                            | Complete | Partial  | Progressive | Stable  |
+                      |                            | Response | Response |   Disease   | Disease |
+                      |                            |----------+----------+-------------+---------|
+                      |                            |    N     |    N     |      N      |    N    |
+                      |----------------------------+----------+----------+-------------+---------|
+                      |treatment_type              |          |          |             |         |
+                      |----------------------------|          |          |             |         |
+                      |Chemotherapy                |      1.00|      1.00|         1.00|        .|
+                      |----------------------------+----------+----------+-------------+---------|
+                      |Immunotherapy               |      1.00|      1.00|            .|        .|
+                      |----------------------------+----------+----------+-------------+---------|
+                      |Targeted Therapy            |         .|         .|            .|     1.00|
+                      ----------------------------------------------------------------------------
+
